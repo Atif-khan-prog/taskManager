@@ -12,13 +12,23 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [filter, setFilter] = useState("all");
 
   // Dashboard statistics
   const totalTasks = tasks.length;
+
   const completedTasks = tasks.filter(
     (task) => task.completed
   ).length;
+
   const pendingTasks = totalTasks - completedTasks;
+
+  // Filter tasks
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "completed") return task.completed;
+    if (filter === "pending") return !task.completed;
+    return true;
+  });
 
   // Fetch all tasks
   const fetchTasks = async () => {
@@ -167,6 +177,7 @@ function App() {
           <h1>Task Manager</h1>
           <p>Organize your work. Stay productive.</p>
         </div>
+
         <div className="header-label">PERSONAL WORKSPACE</div>
       </header>
 
@@ -204,6 +215,7 @@ function App() {
 
           <form onSubmit={handleSubmit}>
             <label htmlFor="title">Task Title</label>
+
             <input
               id="title"
               type="text"
@@ -214,6 +226,7 @@ function App() {
             />
 
             <label htmlFor="description">Description</label>
+
             <textarea
               id="description"
               placeholder="Add some details about your task..."
@@ -255,21 +268,45 @@ function App() {
               <h2>My Tasks</h2>
               <p>Manage your daily activities.</p>
             </div>
-            <span className="task-count">{totalTasks} tasks</span>
+
+            <span className="task-count">
+              {filteredTasks.length} tasks
+            </span>
+
+            {/* Task filters */}
+            <select
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className="filter-select"
+              aria-label="Filter tasks"
+            >
+              <option value="all">All Tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
           </div>
 
           {error && <p className="error-message">{error}</p>}
 
           {loading ? (
             <p className="empty-message">Loading tasks...</p>
-          ) : tasks.length === 0 ? (
+          ) : filteredTasks.length === 0 ? (
             <div className="empty-message">
-              <h3>No tasks yet</h3>
-              <p>Create your first task using the form above.</p>
+              <h3>
+                {tasks.length === 0
+                  ? "No tasks yet"
+                  : "No matching tasks"}
+              </h3>
+
+              <p>
+                {tasks.length === 0
+                  ? "Create your first task using the form above."
+                  : "Try selecting a different filter."}
+              </p>
             </div>
           ) : (
             <div className="task-list">
-              {tasks.map((task) => (
+              {filteredTasks.map((task) => (
                 <article className="task-card" key={task._id}>
                   <div className="task-content">
                     <input

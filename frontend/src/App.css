@@ -319,3 +319,21 @@ footer {
     align-self: flex-end;
   }
 }
+.filter-select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #334155;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: #2563eb;
+}
+
+.section-heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
